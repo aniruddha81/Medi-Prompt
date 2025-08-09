@@ -49,6 +49,8 @@ class MainActivity : ComponentActivity() {
             delay(1000L)
             splashScreen.setKeepOnScreenCondition { false }
         }
+
+        // Is this needed?
         val client = Client(application).setProject("67d71237003bd51adb93")
 
         setContent {

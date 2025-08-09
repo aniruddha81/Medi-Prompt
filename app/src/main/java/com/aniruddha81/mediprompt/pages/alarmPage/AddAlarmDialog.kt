@@ -43,6 +43,12 @@ import androidx.compose.ui.unit.dp
 import com.aniruddha81.mediprompt.viewModels.AlarmActivityViewModel
 import java.util.Calendar
 
+/***
+ *
+ * Always remember to put strings inside strings.xml file.
+ * And create @Preview for all composables
+ * ***/
+
 @Composable
 fun AddAlarmDialog(
     viewModel: AlarmActivityViewModel,
