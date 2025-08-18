@@ -15,8 +15,10 @@ import com.aniruddha81.mediprompt.alarm.AlarmScheduler
 import com.aniruddha81.mediprompt.data.repository.AlarmRepository
 import com.aniruddha81.mediprompt.models.Alarm
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -65,11 +67,17 @@ class AlarmActivityViewModel @Inject constructor(
         }
     }
 
-    fun getAllAlarm() {
-        viewModelScope.launch {
-            alarmRepository.getAllAlarm().collect { alarmsList ->
-                _alarms.value = alarmsList
-            }
+    /***
+     * Ensure the network/read/write requests run on IO dispatcher
+     * You can read about dispatchers here:
+     * https://medium.com/@appdevinsights/use-of-flowon-in-kotlin-flows-b95c56bded1b
+     *
+     * One step further, learning to inject the dispatchers into the viewmodel, helps with testing.
+     * ***/
+
+    fun getAllAlarm() = viewModelScope.launch {
+        alarmRepository.getAllAlarm().flowOn(context = Dispatchers.IO).collect { alarmsList ->
+            _alarms.value = alarmsList
         }
     }
 

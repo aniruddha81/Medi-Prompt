@@ -88,6 +88,30 @@ fun MainScreen(modifier: Modifier = Modifier) {
  * But its probably better to use something like this:
  * https://developer.android.com/develop/ui/compose/navigation#bottom-nav
  *
+ *
+ * Also -- you are creating a viewmodel here
+ * and then passing it down into your composables
+ * best to try and avoid doing this
+ * best approach is to just pass down what you need from the viewmodel instead
+ * all you are using further down is:
+ *
+ * viewModel.showAlertDialog.value
+ * viewModel.insertAlarm
+ * val alarms by viewModel.alarms.collectAsState()
+ * viewModel.deleteAlarmItemById
+ *
+ * no need to pass entire viewmodel down thru all your composables
+ * just pass the functions and state values
+ *
+ *
+ * do something like this in mainactivity
+ * private val alarmViewModel: AlarmViewModel by viewModels()
+ * setContent {
+ *  val alarms by viewModel.alarms.collectAsState()
+ * }
+ *
+ * and then just pass down state and viewmodel functions to composables
+ *
  * ****/
 
 @Composable
