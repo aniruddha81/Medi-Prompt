@@ -49,6 +49,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
+/*****
+ *
+ * 1st - You need to create @Previews for your composables, that way you can see them without running the app.
+ *
+ * 2nd - Always put your strings inside strings.xml file
+ *       You can see in here lots of places where you go like this: text = "My Profile"
+ *       Always put this string in strings.xml file, and give it a good name.
+ *
+ * 3rd - Youve done well to break the main Profile composable up into smaller composables.
+ *       ProfileSectionCard is a nice re-usable comopsable.
+ *       You can always move some of these into a separate files, with their own @Preview.
+ *       Its helps make the file smaller and easier to read. (just like
+ *
+ *
+ * ***/
+
 @Composable
 fun Profile(modifier: Modifier = Modifier) {
     Surface(

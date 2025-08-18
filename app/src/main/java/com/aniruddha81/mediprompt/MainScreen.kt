@@ -32,9 +32,17 @@ import com.aniruddha81.mediprompt.viewModels.AlarmActivityViewModel
 fun MainScreen(modifier: Modifier = Modifier) {
 
     val navItemList = listOf(
-        NavItem("Home", Icons.Default.Home),
-        NavItem("Ai Assistant", Icons.Default.Notifications),
-        NavItem("Profile", Icons.Default.Person),
+        NavItem(
+            label = "Home",
+            icon = Icons.Default.Home,
+            iconContentDescription = "Home"
+        ),
+        NavItem(
+            "Ai Assistant",
+            icon = Icons.Default.Notifications,
+            iconContentDescription = "Ai Assistant"
+        ),
+        NavItem("Profile", icon = Icons.Default.Person, iconContentDescription = "Profile"),
     )
 
     var selectedIndex by remember {
@@ -42,7 +50,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         bottomBar = {
             NavigationBar {
                 navItemList.forEachIndexed { index, navItem ->
@@ -52,7 +60,10 @@ fun MainScreen(modifier: Modifier = Modifier) {
                             selectedIndex = index
                         },
                         icon = {
-                            Icon(imageVector = navItem.icon, contentDescription = "Icon")
+                            Icon(
+                                imageVector = navItem.icon,
+                                contentDescription = navItem.iconContentDescription
+                            )
                         },
                         label = {
                             Text(text = navItem.label)
@@ -62,10 +73,46 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
         }
     ) { innerPadding ->
-        ContentScreen(modifier = Modifier.padding(innerPadding), selectedIndex)
+        ContentScreen(
+            modifier = Modifier.padding(paddingValues = innerPadding),
+            selectedIndex = selectedIndex
+        )
     }
 }
 
+
+/****
+ *
+ * Look into creating a NavGraph using NavHost with routes.
+ * This nav approach works fine for this small project
+ * But its probably better to use something like this:
+ * https://developer.android.com/develop/ui/compose/navigation#bottom-nav
+ *
+ *
+ * Also -- you are creating a viewmodel here
+ * and then passing it down into your composables
+ * best to try and avoid doing this
+ * best approach is to just pass down what you need from the viewmodel instead
+ * all you are using further down is:
+ *
+ * viewModel.showAlertDialog.value
+ * viewModel.insertAlarm
+ * val alarms by viewModel.alarms.collectAsState()
+ * viewModel.deleteAlarmItemById
+ *
+ * no need to pass entire viewmodel down thru all your composables
+ * just pass the functions and state values
+ *
+ *
+ * do something like this in mainactivity
+ * private val alarmViewModel: AlarmViewModel by viewModels()
+ * setContent {
+ *  val alarms by viewModel.alarms.collectAsState()
+ * }
+ *
+ * and then just pass down state and viewmodel functions to composables
+ *
+ * ****/
 
 @Composable
 fun ContentScreen(modifier: Modifier = Modifier, selectedIndex: Int) {
